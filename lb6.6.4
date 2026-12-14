@@ -1,0 +1,13 @@
+lst = list(map(int, input("Введите числа через пробел: ").split()))
+k = int(input("Введите K: "))
+direction = input("Направление (left/right): ").strip().lower()
+
+if len(lst) > 0:
+    k = k % len(lst)
+    if direction == "left":
+        shifted = lst[k:] + lst[:k]
+    else:
+        shifted = lst[-k:] + lst[:-k]
+    print(f"Сдвиг {direction} на {k}: {shifted}")
+else:
+    print("Список пуст")
