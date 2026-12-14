@@ -1,0 +1,13 @@
+nums = list(map(int, input("Введите числа через пробел: ").split()))
+target = int(input("Введите целевую сумму: "))
+
+pairs = []
+seen = set()
+
+for num in nums:
+    complement = target - num
+    if complement in seen:
+        pairs.append((complement, num))
+    seen.add(num)
+
+print(f"Пары: {pairs}")
